@@ -42,6 +42,9 @@ const langButtons = document.querySelectorAll('.lang-btn');
 // --- TRANSLATION LOGIC ---
 const translations = {
     'en': {
+        close: 'Close',
+        fewer_pages: 'Fewer pages',
+        more_pages: 'More pages',
         main_title: 'Print, Copy, Scan',
         select_language: 'Select your language',
         what_to_do: 'What would you like to do today?',
@@ -107,6 +110,9 @@ const translations = {
         final_printing_unknown: "You have enough credit. Please proceed to a library printer to complete your printing job.",
     },
     'zh-CN': {
+        close: '关闭',
+        fewer_pages: '减少页数',
+        more_pages: '增加页数',
         main_title: '打印、复印、扫描',
         select_language: '选择您的语言',
         what_to_do: '您今天想做什么？',
@@ -172,6 +178,9 @@ const translations = {
         final_printing_unknown: "您的信用额度足够。请到图书馆打印机完成您的打印工作。",
     },
     'zh-HK': {
+        close: '關閉',
+        fewer_pages: '減少頁數',
+        more_pages: '增加頁數',
         main_title: '打印、影印、掃描',
         select_language: '選擇您的語言',
         what_to_do: '您今天想做什麼？',
@@ -237,6 +246,9 @@ const translations = {
         final_printing_unknown: "您的信用額度足夠。請到圖書館打印機完成您的打印工作。",
     },
     'ne': {
+        close: 'बन्द गर्नुहोस्',
+        fewer_pages: 'पृष्ठ घटाउनुहोस्',
+        more_pages: 'पृष्ठ बढाउनुहोस्',
         main_title: 'प्रिन्ट, प्रतिलिपि, स्क्यान',
         select_language: 'आफ्नो भाषा चयन गर्नुहोस्',
         what_to_do: 'आज तपाईं के गर्न चाहनुहुन्छ?',
@@ -302,6 +314,9 @@ const translations = {
         final_printing_unknown: "तपाईंसँग पर्याप्त क्रेडिट छ। कृपया आफ्नो प्रिन्टिङ कार्य पूरा गर्न पुस्तकालय प्रिन्टरमा जानुहोस्।",
     },
     'it': {
+        close: 'Chiudi',
+        fewer_pages: 'Meno pagine',
+        more_pages: 'Più pagine',
         main_title: 'Stampa, Copia, Scansiona',
         select_language: 'Seleziona la tua lingua',
         what_to_do: 'Cosa vorresti fare oggi?',
@@ -367,6 +382,9 @@ const translations = {
         final_printing_unknown: "Hai abbastanza credito. Per favore, procedi a una stampante della biblioteca per completare il tuo lavoro di stampa.",
     },
     'el': {
+        close: 'Κλείσιμο',
+        fewer_pages: 'Λιγότερες σελίδες',
+        more_pages: 'Περισσότερες σελίδες',
         main_title: 'Εκτύπωση, Αντιγραφή, Σάρωση',
         select_language: 'Επιλέξτε τη γλώσσα σας',
         what_to_do: 'Τι θα θέλατε να κάνετε σήμερα;',
@@ -530,6 +548,12 @@ function showStep(stepId, isBack = false) {
     if (currentLangEl && currentLangEl.dataset.lang) {
       translatePage(currentLangEl.dataset.lang);
     }
+    // Move focus to the new step's heading so keyboard and screen reader users
+    // know the question has changed. Skipped on first load and on restart.
+    if (stepHistory.length > 0 && nextStep) {
+        const heading = nextStep.querySelector('h2');
+        if (heading) heading.focus();
+    }
 }
 
 function goBack() {
@@ -670,12 +694,30 @@ function displayFinalMessage() {
     showStep('step-final');
 }
 
+let modalOpener = null;
 function openModal(modal) {
+    modalOpener = document.activeElement;
     modal.classList.add('modal-open');
+    const closeBtn = modal.querySelector('.modal-close');
+    // Wait a frame so the dialog is visible before moving focus into it.
+    if (closeBtn) requestAnimationFrame(() => closeBtn.focus());
 }
 function closeModal(modal) {
     modal.classList.remove('modal-open');
+    if (modalOpener && typeof modalOpener.focus === 'function') modalOpener.focus();
+    modalOpener = null;
 }
+document.addEventListener('keydown', (e) => {
+    const openModalEl = document.querySelector('.modal.modal-open');
+    if (!openModalEl) return;
+    if (e.key === 'Escape') {
+        closeModal(openModalEl);
+    } else if (e.key === 'Tab') {
+        // Only the close button is focusable inside the price dialogs, so keep focus on it.
+        e.preventDefault();
+        openModalEl.querySelector('.modal-close').focus();
+    }
+});
 
 appContainer.addEventListener('click', (e) => {
     const target = e.target;
@@ -804,10 +846,15 @@ plusBtn.addEventListener('click', () => {
 // Language button listeners
 langButtons.forEach(button => {
     button.addEventListener('click', () => {
-        langButtons.forEach(btn => btn.classList.remove('active'));
+        langButtons.forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+        });
         button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
         const selectedLang = button.dataset.lang;
         if (selectedLang) {
+          document.documentElement.lang = selectedLang === 'en' ? 'en-AU' : selectedLang;
           translatePage(selectedLang);
         }
     });
