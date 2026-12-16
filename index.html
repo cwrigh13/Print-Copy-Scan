@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library Services Kiosk</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Arial&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -21,24 +20,24 @@
             <h1 class="header-title" data-translate="main_title">Print, Copy, Scan</h1>
             
             <div class="language-selector">
-                <h3 data-translate="select_language">Select your language</h3>
+                <h2 class="language-heading" data-translate="select_language">Select your language</h2>
                 <div class="language-buttons">
-                    <button class="lang-btn active" data-lang="en">English</button>
-                    <button class="lang-btn" data-lang="zh-CN">普通话<span>Mandarin</span></button>
-                    <button class="lang-btn" data-lang="zh-HK">粤语<span>Cantonese</span></button>
-                    <button class="lang-btn" data-lang="ne">नेपाली<span>Nepali</span></button>
-                    <button class="lang-btn" data-lang="it">Italiano<span>Italian</span></button>
-                    <button class="lang-btn" data-lang="el">Ελληνικά<span>Greek</span></button>
+                    <button type="button" class="lang-btn active" data-lang="en" lang="en" aria-pressed="true">English</button>
+                    <button type="button" class="lang-btn" data-lang="zh-CN" aria-pressed="false"><span lang="zh-CN" class="lang-native">普通话</span><span lang="en">Mandarin</span></button>
+                    <button type="button" class="lang-btn" data-lang="zh-HK" aria-pressed="false"><span lang="zh-HK" class="lang-native">粤语</span><span lang="en">Cantonese</span></button>
+                    <button type="button" class="lang-btn" data-lang="ne" aria-pressed="false"><span lang="ne" class="lang-native">नेपाली</span><span lang="en">Nepali</span></button>
+                    <button type="button" class="lang-btn" data-lang="it" aria-pressed="false"><span lang="it" class="lang-native">Italiano</span><span lang="en">Italian</span></button>
+                    <button type="button" class="lang-btn" data-lang="el" aria-pressed="false"><span lang="el" class="lang-native">Ελληνικά</span><span lang="en">Greek</span></button>
                 </div>
             </div>
 
             <div class="app-container">
                 <div id="step-service" class="step active">
-                    <h2 data-translate="what_to_do">What would you like to do today?</h2>
+                    <h2 tabindex="-1" data-translate="what_to_do">What would you like to do today?</h2>
                     <div class="button-group">
-                        <button class="btn" data-service="printing" data-translate="printing">Printing</button>
-                        <button class="btn" data-service="photocopying" data-translate="photocopying">Photocopying</button>
-                        <button class="btn" data-service="scanning" data-translate="scanning">Scanning</button>
+                        <button type="button" class="btn" data-service="printing" data-translate="printing">Printing</button>
+                        <button type="button" class="btn" data-service="photocopying" data-translate="photocopying">Photocopying</button>
+                        <button type="button" class="btn" data-service="scanning" data-translate="scanning">Scanning</button>
                     </div>
                 </div>
                 
@@ -48,115 +47,115 @@
 
                 <!-- Step: USB Check for Scanning -->
                 <div id="step-usb-check" class="step">
-                    <h2 data-translate="has_usb">Do you have a USB drive?</h2>
+                    <h2 tabindex="-1" data-translate="has_usb">Do you have a USB drive?</h2>
                     <div class="button-group">
-                        <button class="btn" data-has-usb="yes" data-translate="yes">Yes</button>
-                        <button class="btn" data-has-usb="no" data-translate="no">No</button>
+                        <button type="button" class="btn" data-has-usb="yes" data-translate="yes">Yes</button>
+                        <button type="button" class="btn" data-has-usb="no" data-translate="no">No</button>
                     </div>
                 </div>
 
                 <!-- Step: No USB Message -->
                 <div id="step-no-usb" class="step">
-                    <h2 data-translate="no_usb_title">Our printers can only scan to USB, not to your email address.</h2>
+                    <h2 tabindex="-1" data-translate="no_usb_title">Our printers can only scan to USB, not to your email address.</h2>
                     <p style="text-align: center;" data-translate="no_usb_body">See a staff member to purchase a USB drive.</p>
                 </div>
 
                 <!-- Step 2: Page Count (for all services) -->
                 <div id="step-pages" class="step">
-                    <svg id="scan-help-icon" class="help-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <h2 id="pages-title" data-translate="how_many_pages">How many pages?</h2>
+                    <button type="button" id="scan-help-icon" class="help-icon" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="visually-hidden" data-translate="scan_prices">Scanning Prices</span></button>
+                    <h2 id="pages-title" tabindex="-1" data-translate="how_many_pages">How many pages?</h2>
                     <div class="input-group">
-                        <button class="quantity-btn" id="minus-btn">-</button>
-                        <input type="number" id="page-count" class="input-field" min="1" value="1" placeholder="e.g., 5">
-                        <button class="quantity-btn" id="plus-btn">+</button>
+                        <button type="button" class="quantity-btn" id="minus-btn"><span aria-hidden="true">-</span><span class="visually-hidden" data-translate="fewer_pages">Fewer pages</span></button>
+                        <input type="number" id="page-count" class="input-field" min="1" value="1" inputmode="numeric" aria-labelledby="pages-title">
+                        <button type="button" class="quantity-btn" id="plus-btn"><span aria-hidden="true">+</span><span class="visually-hidden" data-translate="more_pages">More pages</span></button>
                     </div>
                     <div class="button-group">
-                        <button id="submit-pages" class="btn" data-translate="next">Next</button>
-                        <button id="unsure-pages" class="btn btn-secondary" data-translate="not_sure">I'm not sure</button>
+                        <button type="button" id="submit-pages" class="btn" data-translate="next">Next</button>
+                        <button type="button" id="unsure-pages" class="btn btn-secondary" data-translate="not_sure">I'm not sure</button>
                     </div>
                 </div>
 
                 <!-- Step 3: Paper Size (for all services) -->
                 <div id="step-size" class="step">
-                    <h2 data-translate="paper_size">What size paper do you require?</h2>
+                    <h2 tabindex="-1" data-translate="paper_size">What size paper do you require?</h2>
                     <div class="button-group">
-                        <button class="btn" data-size="A4">A4</button>
-                        <button class="btn" data-size="A3">A3</button>
+                        <button type="button" class="btn" data-size="A4">A4</button>
+                        <button type="button" class="btn" data-size="A3">A3</button>
                     </div>
                 </div>
 
                 <!-- EDITED Step 4: Colour Choice (for Printing/Photocopying only) -->
                 <div id="step-color" class="step">
-                    <h2 data-translate="color_choice">Which colour do you require?</h2>
+                    <h2 tabindex="-1" data-translate="color_choice">Which colour do you require?</h2>
                     <div class="button-group">
-                        <button class="btn" data-color="color" data-translate="color">Colour</button>
-                        <button class="btn" data-color="bw" data-translate="bw">Black & White</button>
+                        <button type="button" class="btn" data-color="color" data-translate="color">Colour</button>
+                        <button type="button" class="btn" data-color="bw" data-translate="bw">Black & White</button>
                     </div>
                 </div>
 
                 <!-- Step 5: Cost Confirmation -->
                 <div id="step-cost-confirmation" class="step">
-                    <svg id="price-help-icon" class="help-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <h2 id="cost-confirmation-title" data-translate="cost_title_print">Your printing will cost:</h2>
+                    <button type="button" id="price-help-icon" class="help-icon" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="visually-hidden" data-translate="price_list">Price List</span></button>
+                    <h2 id="cost-confirmation-title" tabindex="-1" data-translate="cost_title_print">Your printing will cost:</h2>
                     <div id="cost-display"></div>
                     <div class="button-group">
-                        <button class="btn" id="cost-confirmation-next" data-translate="next">Next</button>
+                        <button type="button" class="btn" id="cost-confirmation-next" data-translate="next">Next</button>
                     </div>
                 </div>
 
                 <!-- Step 6: Library Card Check -->
                 <div id="step-card-check" class="step">
-                    <h2 data-translate="has_card">Do you have a library card?</h2>
+                    <h2 tabindex="-1" data-translate="has_card">Do you have a library card?</h2>
                     <div class="button-group">
-                        <button class="btn" data-has-card="yes" data-translate="yes">Yes</button>
-                        <button class="btn" data-has-card="no" data-translate="no">No</button>
+                        <button type="button" class="btn" data-has-card="yes" data-translate="yes">Yes</button>
+                        <button type="button" class="btn" data-has-card="no" data-translate="no">No</button>
                     </div>
                 </div>
 
                 <!-- Step 7: Credit Check (for Card Holders) -->
                 <div id="step-credit-check" class="step">
-                    <h2 data-translate="has_credit">Do you have enough credit?</h2>
+                    <h2 tabindex="-1" data-translate="has_credit">Do you have enough credit?</h2>
                     <div class="button-group">
-                        <button class="btn" data-has-credit="yes" data-translate="yes">Yes</button>
-                        <button class="btn" data-has-credit="no" data-translate="no">No</button>
-                        <button class="btn" data-has-credit="unknown" data-translate="not_sure">I'm not sure</button>
+                        <button type="button" class="btn" data-has-credit="yes" data-translate="yes">Yes</button>
+                        <button type="button" class="btn" data-has-credit="no" data-translate="no">No</button>
+                        <button type="button" class="btn" data-has-credit="unknown" data-translate="not_sure">I'm not sure</button>
                     </div>
                 </div>
                 
                 <!-- Step: Add Value -->
                 <div id="step-add-value" class="step">
-                    <h2 data-translate="add_value_title">Adding money to your library card</h2>
+                    <h2 tabindex="-1" data-translate="add_value_title">Adding money to your library card</h2>
                     <div class="instruction-list" data-translate="add_value_body"></div>
                 </div>
 
                 <!-- Step: How to Check Balance -->
                 <div id="step-how-to-check-balance" class="step">
-                    <h2 data-translate="check_balance_title">How to check your balance</h2>
+                    <h2 tabindex="-1" data-translate="check_balance_title">How to check your balance</h2>
                     <div class="instruction-list" data-translate="check_balance_body"></div> <!-- Blank for now -->
                 </div>
 
                 <!-- Step 8: Print Source (for Printing with credit) -->
                 <div id="step-print-source" class="step">
-                    <h2 data-translate="print_source">Where are you printing from?</h2>
+                    <h2 tabindex="-1" data-translate="print_source">Where are you printing from?</h2>
                     <div class="button-group">
-                        <button class="btn" data-print-source="pc" data-translate="library_pc">Library PC</button>
-                        <button class="btn" data-print-source="quick-print-pc" data-translate="quick_print_pc">Quick Print PC</button>
-                        <button class="btn" data-print-source="usb" data-translate="usb_drive">USB Drive</button>
-                        <button class="btn" data-print-source="device" data-translate="personal_device">Personal Device (ie phone, laptop)</button>
+                        <button type="button" class="btn" data-print-source="pc" data-translate="library_pc">Library PC</button>
+                        <button type="button" class="btn" data-print-source="quick-print-pc" data-translate="quick_print_pc">Quick Print PC</button>
+                        <button type="button" class="btn" data-print-source="usb" data-translate="usb_drive">USB Drive</button>
+                        <button type="button" class="btn" data-print-source="device" data-translate="personal_device">Personal Device (ie phone, laptop)</button>
                     </div>
                 </div>
                 
                 <!-- Step 9: Final Message -->
                 <div id="step-final" class="step">
-                    <h2 id="final-title" data-translate="instructions">Instructions</h2>
+                    <h2 id="final-title" tabindex="-1" data-translate="instructions">Instructions</h2>
                     <div id="final-message" class="instruction-list" data-translate=""></div>
                 </div>
 
                 <!-- Universal Navigation Buttons -->
                 <div class="navigation-buttons">
-                    <button class="btn-nav" id="back-btn" data-translate="back">Back</button>
-                    <button class="btn-nav" id="restart-btn" data-translate="restart">Restart</button>
-                    <button class="btn-nav" id="skip-btn" data-translate="skip">Skip</button>
+                    <button type="button" class="btn-nav" id="back-btn" data-translate="back">Back</button>
+                    <button type="button" class="btn-nav" id="restart-btn" data-translate="restart">Restart</button>
+                    <button type="button" class="btn-nav" id="skip-btn" data-translate="skip">Skip</button>
                 </div>
             </div>
         </div>
@@ -165,9 +164,9 @@
 
     <!-- Price Modal -->
     <div id="price-modal" class="modal">
-        <div class="modal-content">
-            <button id="modal-close-btn" class="modal-close">&times;</button>
-            <h2 data-translate="price_list">Price List</h2>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="price-modal-title">
+            <button type="button" id="modal-close-btn" class="modal-close"><span aria-hidden="true">&times;</span><span class="visually-hidden" data-translate="close">Close</span></button>
+            <h2 id="price-modal-title" tabindex="-1" data-translate="price_list">Price List</h2>
             <ul class="price-list">
                 <li><span data-translate="price_a4_bw">A4 Black & White Print/Copy</span> <span class="price">$0.40</span></li>
                 <li><span data-translate="price_a3_bw">A3 Black & White Print/Copy</span> <span class="price">$0.70</span></li>
@@ -179,9 +178,9 @@
 
     <!-- Scan Price Modal -->
     <div id="scan-price-modal" class="modal">
-        <div class="modal-content">
-            <button id="scan-modal-close-btn" class="modal-close">&times;</button>
-            <h2 data-translate="scan_prices">Scanning Prices</h2>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="scan-modal-title">
+            <button type="button" id="scan-modal-close-btn" class="modal-close"><span aria-hidden="true">&times;</span><span class="visually-hidden" data-translate="close">Close</span></button>
+            <h2 id="scan-modal-title" tabindex="-1" data-translate="scan_prices">Scanning Prices</h2>
             <ul class="price-list">
                 <li><span data-translate="scan_a4">A4 Scan (per page)</span> <span class="price">$0.10</span></li>
                 <li><span data-translate="scan_a3">A3 Scan (per page)</span> <span class="price">$0.10</span></li>

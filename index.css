@@ -1,9 +1,9 @@
 /* --- Basic Setup & Typography --- */
 :root {
-    --primary-color: #00A5A5;
-    --primary-hover: #007582;
-    --secondary-color: #5DBFC0;
-    --secondary-hover: #9AD3D4;
+    --primary-color: #007575;
+    --primary-hover: #005C68;
+    --secondary-color: #3E7C7D;
+    --secondary-hover: #2F5F60;
     --background-color: #F9FAFB;
     --card-background: #ffffff;
     --text-color: #007582;
@@ -74,7 +74,7 @@ body {
     box-shadow: var(--box-shadow);
     padding: 30px 35px;
 }
-.language-selector h3 {
+.language-selector .language-heading {
     font-family: 'Work Sans', sans-serif;
     font-weight: 700;
     font-size: 1.6rem; 
@@ -102,10 +102,15 @@ body {
     background-color: var(--primary-color);
     color: white;
 }
-.lang-btn span {
+.lang-btn span.lang-native {
+    display: inline;
+    font-size: inherit;
+    color: inherit;
+}
+.lang-btn span:not(.lang-native) {
     display: block;
     font-size: 0.8rem;
-    color: #777;
+    color: #555;
 }
 .lang-btn.active span {
     color: white;
@@ -329,6 +334,8 @@ p {
 .modal.modal-open {
     opacity: 1;
     visibility: visible;
+    /* Become visible at once so focus can move into the dialog. */
+    transition: opacity var(--transition-speed) ease, visibility 0s;
 }
 
 .modal-content {
@@ -350,7 +357,7 @@ p {
     border: none;
     font-size: 1.5rem;
     cursor: pointer;
-    color: #aaa;
+    color: #5F6B6B;
 }
 .modal-close:hover {
     color: #333;
@@ -383,9 +390,48 @@ p {
     width: 24px;
     height: 24px;
     cursor: pointer;
-    color: #aaa;
+    color: #5F6B6B;
     transition: color var(--transition-speed) ease;
 }
 .help-icon:hover {
     color: var(--primary-color);
+}
+/* --- Accessibility helpers --- */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+button.help-icon {
+    background: none;
+    border: none;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+button.help-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+h2[tabindex="-1"]:focus {
+    outline: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #005C68;
+    outline-offset: 2px;
 }
