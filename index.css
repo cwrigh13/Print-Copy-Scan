@@ -66,6 +66,18 @@ body {
     margin-bottom: 20px;
 }
 
+/* --- Footer Styles --- */
+.site-footer {
+    flex-shrink: 0;
+    padding: 0 20px 20px;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.site-footer a {
+    color: inherit;
+}
+
 /* --- Language Selection Styles --- */
 .language-selector {
     margin-bottom: 30px;

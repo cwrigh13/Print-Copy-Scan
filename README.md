@@ -36,6 +36,10 @@ GitHub Actions is not used. In the repository, go to Settings, Pages, and set th
 - `index.js` - translations, the question flow and cost calculation.
 - `index.css` - styles.
 
+## Author
+
+Built by [Court Laszlo Wright](https://www.cwrigh13.com/).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
